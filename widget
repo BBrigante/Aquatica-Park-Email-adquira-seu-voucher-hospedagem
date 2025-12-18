@@ -1,0 +1,111 @@
+<div style="
+position: fixed;
+bottom: 20px;
+right: 12px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+z-index: 9999;
+">
+
+<a href="https://api.whatsapp.com/send?phone=558001350076"
+   target="_blank"
+   style="text-decoration:none;">
+
+<div id="chatWidget" style="
+position: relative;
+width:40px;
+height:40px;
+background:#f58410;
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-family:Arial,sans-serif;
+font-size:13px;
+font-weight:600;
+overflow:hidden;
+transition:width 0.4s ease;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+cursor:pointer;
+">
+
+<!-- ÍCONE -->
+<span id="chatIcon" style="
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+font-size:26px;
+line-height:1;
+transition:all 0.4s ease;
+">
+💬
+</span>
+
+<!-- TEXTO -->
+<span id="chatText" style="
+margin-left:42px;
+white-space:nowrap;
+opacity:0;
+transition:opacity 0.25s ease;
+">
+Clique e Fale Conosco
+</span>
+
+</div>
+</a>
+
+<!-- VLibras -->
+<div vw class="enabled" style="align-self:flex-end;">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper></div>
+</div>
+
+</div>
+
+<script>
+const widget = document.getElementById("chatWidget");
+const icon = document.getElementById("chatIcon");
+const text = document.getElementById("chatText");
+
+let autoCloseTimeout;
+
+function openWidget() {
+  widget.style.width = "225px";
+  icon.style.left = "16px";
+  icon.style.transform = "translateY(-50%)";
+  text.style.opacity = "1";
+}
+
+function closeWidget() {
+  widget.style.width = "40px";
+  icon.style.left = "50%";
+  icon.style.transform = "translate(-50%,-50%)";
+  text.style.opacity = "0";
+}
+
+/* ABERTURA AUTOMÁTICA NO LOAD */
+setTimeout(() => {
+  openWidget();
+
+  /* FECHA AUTOMATICAMENTE APÓS 2.5s */
+  autoCloseTimeout = setTimeout(closeWidget, 2500);
+}, 500);
+
+/* HOVER */
+widget.addEventListener("mouseenter", () => {
+  clearTimeout(autoCloseTimeout);
+  openWidget();
+});
+
+widget.addEventListener("mouseleave", () => {
+  closeWidget();
+});
+</script>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
